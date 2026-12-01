@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#4566d8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Elena"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><title>Elena</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#182033;font-family:-apple-system,BlinkMacSystemFont,sans-serif}header{padding:22px 18px;display:flex;align-items:center;gap:12px}.logo,.avatar{display:grid;place-items:center;background:#4566d8;color:white;border-radius:14px;font-weight:700}.logo{width:44px;height:44px;font-size:23px}h1{font-size:23px;margin:0}small{color:#788196}main{padding:0 14px 90px}.search{width:100%;padding:14px;border:0;border-radius:14px;background:white;font-size:16px;margin-bottom:16px}.label{font-size:12px;font-weight:700;color:#778196;margin:12px 4px}.item{display:flex;align-items:center;gap:12px;background:white;border-radius:16px;padding:14px;margin-bottom:9px}.avatar{width:46px;height:46px;border-radius:50%;background:#e8edff;color:#3454c5}.info{flex:1}.info b{display:block;margin-bottom:4px}.info span{font-size:13px;color:#778196}nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #e8eaf0}nav button{border:0;background:none;color:#8992a4;font-size:12px}nav button.active{color:#4566d8;font-weight:700}.panel{display:none}.panel.active{display:block}.note{text-align:center;color:#8a91a1;font-size:12px;line-height:1.5;padding:12px}
+</style></head><body>
+<header><div class="logo">E</div><div><h1>Elena</h1><small>Корпоративное пространство</small></div></header>
+<main>
+<section id="chats" class="panel active"><input class="search" id="search" placeholder="Поиск чатов"><div class="label">ПОСЛЕДНИЕ ЧАТЫ</div><div id="chatlist">
+<div class="item"><div class="avatar">О</div><div class="info"><b>Общий чат</b><span>Добро пожаловать в демонстрацию Elena</span></div></div>
+<div class="item"><div class="avatar">Р</div><div class="info"><b>Российский офис</b><span>Сообщения и новости отдела</span></div></div>
+<div class="item"><div class="avatar">К</div><div class="info"><b>Китайский офис</b><span>Команда в Китае</span></div></div>
+<div class="item"><div class="avatar">Л</div><div class="info"><b>Поставки и логистика</b><span>Рабочие вопросы и поручения</span></div></div></div><p class="note">Демонстрационный режим. Сообщения пока не подключены к серверу.</p></section>
+<section id="people" class="panel"><input class="search" id="peopleSearch" placeholder="Найти сотрудника"><div id="peopleList">
+<div class="item"><div class="avatar">А</div><div class="info"><b>Александр</b><span>Администрация · пример</span></div></div>
+<div class="item"><div class="avatar">М</div><div class="info"><b>Мария</b><span>Российский офис · пример</span></div></div>
+<div class="item"><div class="avatar">Л</div><div class="info"><b>Ли</b><span>Китайский офис · пример</span></div></div></div><p class="note">Это демонстрационные профили, не реальные сотрудники.</p></section>
+<section id="profile" class="panel"><div class="item"><div class="avatar">E</div><div class="info"><b>Профиль Elena</b><span>Демонстрационная версия</span></div></div><div class="item"><div class="avatar">🔐</div><div class="info"><b>Защита аккаунта</b><span>Будет подключена после настройки сервера</span></div></div><div class="item"><div class="avatar">📱</div><div class="info"><b>Устройства</b><span>Управление сессиями появится позже</span></div></div><p class="note">Не вводите реальные пароли, коды или рабочие данные.</p></section>
+</main><nav><button class="active" data-tab="chats">◉ Чаты</button><button data-tab="people">♙ Сотрудники</button><button data-tab="profile">⚙ Профиль</button></nav>
+<script>
+const buttons=[...document.querySelectorAll('nav button')];buttons.forEach(b=>b.onclick=()=>{buttons.forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab))});
+function filter(input,list){document.getElementById(input).addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('#'+list+' .item').forEach(x=>x.style.display=x.innerText.toLowerCase().includes(q)?'flex':'none')})}filter('search','chatlist');filter('peopleSearch','peopleList');
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
